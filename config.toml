@@ -14,26 +14,6 @@ enableEmoji = true
   mainSections = ["posts"]
 
 [menu]
-  [[menu.main]]
-    identifier = "about"
-    name = "about"
-    title = "about"
-    url = "/about/"
-    weight = 10
-
-  [[menu.main]]
-    identifier = "projects"
-    name = "projects"
-    title = "projects"
-    url = "/projects/"
-    weight = 20
-
-  [[menu.main]]
-    identifier = "resume"
-    name = "resume"
-    title = "resume"
-    url = "/resume.pdf"
-    weight = 30
 
 [markup.goldmark.renderer]
 unsafe = true
