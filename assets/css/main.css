@@ -6,6 +6,11 @@ html {
     font-size: 62.5%;
 }
 
+body{
+  -webkit-print-color-adjust:exact !important;
+  print-color-adjust:exact !important;
+}
+
 body {
     font-size: 16px;
     font-size: 1.6rem;
@@ -109,6 +114,18 @@ main#content a:hover {
     text-decoration: underline;
 }
 
+@media print {
+  /* Prevent page breaks immediately after headers */
+  h1, h2, h3, h4, h5, h6 {
+    break-after: avoid;
+    page-break-after: avoid; /* Backward compatibility */
+  }
+
+  main#content {
+      display: block;
+  }
+}
+
 main#content h1,
 main#content h2,
 main#content h3,
@@ -118,6 +135,8 @@ main#content h6 {
     margin-top: 3rem;
     margin-bottom: 1rem;
     line-height: 1.15;
+    break-after: avoid;
+    page-break-after: avoid;
 }
 
 main#content h3 {
@@ -336,7 +355,7 @@ main#content pre {
 }
 
 main#content code {
-    font-size: 0.96em;
+    /* font-size: 0.96em; */
     padding: 0 5px;
 }
 
@@ -347,7 +366,7 @@ main#content pre {
     font-size: 1.4rem;
     white-space: pre;
     /* margin: 20px 0; */
-    padding: 1.5rem 1.5rem;
+    padding: 1.5rem 0;
     line-height: 1.4;
 }
 

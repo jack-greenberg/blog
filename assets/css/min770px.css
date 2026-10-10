@@ -6,7 +6,7 @@ body {
 
 main#content hr {
     width: 108%;
-    margin-left: -3.8%;
+    /* margin-left: -3.8%; */
 }
 
 /* index.html styles */
@@ -48,7 +48,6 @@ main#content figure img {
 
 main#content pre {
     width: 108%;
-    margin-left: -3.8%;
-    padding: 1.5rem 2.2rem;
+    padding: 1.5rem 0;
 }
 }

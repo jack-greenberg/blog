@@ -55,3 +55,7 @@ html.dark-mode {
 .dark-mode .chroma {
     background-color: #222;
 }
+
+.dark-mode .chroma .hl {
+    background-color: #441;
+}
