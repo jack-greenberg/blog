@@ -1,0 +1,120 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=description content="Jack's blog and portfolio."><link rel="shortcut icon" href=https://blog.jackgreenberg.co/favicon.ico><link rel=stylesheet href=/css/style.min.css><title>ATproto Blogging</title><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel=stylesheet></head><body><script>MathJax={tex:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:!0,processEnvironments:!0},options:{skipHtmlTags:["script","noscript","style","textarea","pre"]}},window.addEventListener("load",e=>{document.querySelectorAll("mjx-container").forEach(function(e){e.parentElement.classList+="has-jax"})})</script><header class=banner><h2><a href=https://blog.jackgreenberg.co/>Jack Greenberg</a></h2><nav><ul><li><button id=toggle-dark>
+<svg id="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-sun"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+<svg id="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-moon"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></button></li></ul></nav></header><main id=content><article><header id=post-header><h1>ATproto Blogging</h1><div><time id=pub-date>December 12, 2026</time></div></header><details id=toc-inline><summary><b>Table of Contents</b></summary><nav id=TableOfContents><ul><li><a href=#publishing-these-words>Publishing these words</a></li></ul></nav></details><p>I really love reading technical blogs, and have always wanted
+to do my own writing as well. I&rsquo;m really inspired by people like
+<a href=https://sunshowers.io/>Rain</a> who are great technical communicators, and in an
+age where bad writing has proliferated around the Internet due to LLMs, honing
+my writing skills seems like a good idea. And technical blogs don&rsquo;t always have
+to be super long. I want to start jotting down my thoughts somewhere.</p><p>And what better way to start than by exploring the most exciting thing happening
+on the Internet right now: ATproto! The <em>Authenticated Transfer Protocol</em> is the
+communication layer used by apps like Bluesky and Tangled for sharing data in
+a way that is decentralized and avoids having your data owned by Meta. In 2020,
+after watching <a href=https://www.imdb.com/title/tt11464826/>The Social Dilemma</a>,
+I decided to delete my Instagram and Snapchat (not just the apps, my whole
+account). The idea of having these morally corrupt companies own my data and
+sell it to third parties left a bad taste in my mouth. Bluesky is the first
+social media account I created since then, and while I&rsquo;m not an avid poster, I
+do <em>love</em> the idea behind it and wanted to explore more of the &ldquo;ATmosphere&rdquo; (the
+collection of applications using ATproto).</p><p>So I decided that I could feed two birds with one scone by using ATproto to set
+up my new blog and also use my experience learning about it as the first bit
+of content.</p><p>I use Hugo as a static site generator for my blog. Static site generators fill
+a similar function to something like Wordpress, a content-management system,
+but instead of having a UI and a bunch of buttons and a backend, I just have a
+Git repository with a bunch of Markdown files. Each blog post is a new Markdown
+file, and Hugo takes those files and turns them into HTML that can be displayed
+in a browser.</p><p>But how does ATproto fit into this&mldr;</p><h1 id=where-does-the-blog-post-live>Where does the blog post live?</h1><p>I host my portfolio website and photo blog on Github Pages. The markdown files live in my Git repository and get generated into HTML that Github serves. But I want my blog post to accessible via ATproto, so I need to get it on there somehow&mldr;</p><p>I&rsquo;m trying to build a mental map of how ATproto works and what the various
+pieces are. It seems like the unit of data in ATproto is called a &ldquo;record&rdquo;.
+This could be a Bluesky post or a Git repo manifest on Tangled. It would
+appear to follow that my blog post would be a record. Records can have what are
+called &ldquo;lexicons&rdquo;, which are standardized schemas for records (since records
+are just JSON) that applications agree to use so that the data is predictable.
+And it looks like there&rsquo;s already a lexicon for blog posts! It&rsquo;s called
+<a href=https://standard.site/><em>standard.site</em></a>:</p><blockquote><p>Making content easier to discover, index, and move across the ATmosphere.</p></blockquote><p>Neat! So now my understanding is that I want to turn my Markdown blog posts into
+a record that follows the <em>standard.site</em> lexicon and upload it&mldr; somewhere? <strong>Where does the blog post <em>live</em>?</strong></p><p>Okay, looking back through the docs, there are these things called
+<em>PDS</em>es, or &ldquo;personal data servers&rdquo;. According to the <a href=https://atproto.com/guides/understanding-atproto>ATproto
+docs</a>, a PDS &ldquo;host[s] user
+accounts&rdquo;. Wait so are the records stored on the PDS?</p><p>Well, sort of yes, sort of no. There&rsquo;s a middle-layer. So my identity on ATproto
+is <code>@jackgreenberg.co</code>. (I could dive into talking about DIDs now, but I&rsquo;m going
+to skip it for the sake of focus.) There is a &ldquo;user repository&rdquo; associated with
+my identity:</p><blockquote><p>Each atproto account has a repository (or &ldquo;repo&rdquo;) which stores all of their
+public data records.</p></blockquote><p>So the blog post lives in my user repo, and the user repo is hosted on a PDS!
+Which PDS? Well, I initially created my account on Bluesky, so it lives on a
+PDS that Bluesky provides. During all of this research, I found a tool called
+<a href=https://atproto.at/uri/at://did:plc:emj5shb7m55aivo7ali4g3lb>Taproot</a> to be
+incredibly useful. It&rsquo;s basically an explorer for ATproto data. If you check
+the <a href=https://atproto.at/uri/at://did:plc:emj5shb7m55aivo7ali4g3lb#pds>PDS tab</a>
+for my user, (as of December 12, 2026)<sup id=fnref:1><a href=#fn:1 class=footnote-ref role=doc-noteref>1</a></sup> it shows that my PDS is
+<code>https://earthstar.us-east.host.bsky.network</code>, which is hosted by Bluesky.</p><p>So I guess there will be two versions: one hosted in my Git repo and one on
+my Bluesky PDS. But what if the two start to drift? Can ATproto records be
+modified? Yes! A record is identified by two parts: a fixed URI containing a
+DID, collection, and rkey; and a content ID (CID), which contains a hash of the
+content and changes with the underlying content.</p><h2 id=publishing-these-words>Publishing these words</h2><p>In researching blogging on ATproto I came across
+<a href=https://sequoia.pub/>Sequoia</a>, a commandline interface &ldquo;for creating
+standard.site documents from [an] existing static blog&rdquo;. And it supports Hugo! So let&rsquo;s give it a shot.</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-console data-lang=console><span class=line><span class=cl><span class=gp>$</span> npm i -g sequoia-cli
+</span></span><span class=line><span class=cl><span class=go>...
+</span></span></span><span class=line><span class=cl><span class=go>npm ERR! code EACCES
+</span></span></span><span class=line><span class=cl><span class=go>npm ERR! syscall mkdir
+</span></span></span><span class=line><span class=cl><span class=go>npm ERR! path /usr/local/lib/node_modules/sequoia-cli
+</span></span></span><span class=line><span class=cl><span class=go>npm ERR! errno -13
+</span></span></span><span class=line><span class=cl><span class=go>npm ERR! Error: EACCES: permission denied, mkdir &#39;/usr/local/lib/node_modules/sequoia-cli&#39;
+</span></span></span><span class=line><span class=cl><span class=go>npm ERR!  [Error: EACCES: permission denied, mkdir &#39;/usr/local/lib/node_modules/sequoia-cli&#39;] {
+</span></span></span><span class=line><span class=cl><span class=go>npm ERR!   errno: -13,
+</span></span></span><span class=line><span class=cl><span class=go>npm ERR!   code: &#39;EACCES&#39;,
+</span></span></span><span class=line><span class=cl><span class=go>npm ERR!   syscall: &#39;mkdir&#39;,
+</span></span></span><span class=line><span class=cl><span class=go>npm ERR!   path: &#39;/usr/local/lib/node_modules/sequoia-cli&#39;
+</span></span></span><span class=line><span class=cl><span class=go>npm ERR! }
+</span></span></span><span class=line><span class=cl><span class=go>npm ERR!
+</span></span></span><span class=line><span class=cl><span class=go>npm ERR! The operation was rejected by your operating system.
+</span></span></span><span class=line><span class=cl><span class=go>npm ERR! It is likely you do not have the permissions to access this file as the current user
+</span></span></span><span class=line><span class=cl><span class=go>npm ERR!
+</span></span></span><span class=line><span class=cl><span class=go>npm ERR! If you believe this might be a permissions issue, please double-check the
+</span></span></span><span class=line><span class=cl><span class=go>npm ERR! permissions of the file and its containing directories, or try running
+</span></span></span><span class=line><span class=cl><span class=go>npm ERR! the command again as root/Administrator.
+</span></span></span></code></pre></div><p>Dang! I think there&rsquo;s probably a permissions issue with NPM&mldr;</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-console data-lang=console><span class=line><span class=cl><span class=gp>$</span> ls -lah /usr/local/lib/node_modules
+</span></span><span class=line><span class=cl><span class=go>total 20K
+</span></span></span><span class=line><span class=cl><span class=go>drwxr-xr-x 5 root root 4.0K Jan  2  2023 .
+</span></span></span><span class=line><span class=cl><span class=go>...
+</span></span></span></code></pre></div><p>Yup, the folder is owned by <code>root</code>. It seems like <code>npm</code> should actually be run through <code>nvm</code>, the Node Version Manager. After installing that, I ran <code>nvm install node</code> and now I have a new <code>npm</code>:</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-console data-lang=console><span class=line><span class=cl><span class=gp>$</span> which npm
+</span></span><span class=line><span class=cl><span class=go>/home/jack/.nvm/versions/node/v26.15.0/bin/npm
+</span></span></span></code></pre></div><p>Now running <code>npm i -g sequoia-cli</code> works and I can run the tool!</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-console data-lang=console><span class=line><span class=cl><span class=gp>$</span> sequoia --help
+</span></span><span class=line><span class=cl><span class=go>sequoia &lt;subcommand&gt;
+</span></span></span><span class=line><span class=cl><span class=go>...
+</span></span></span></code></pre></div><p>Step one is authenticating, which was easy to do by running <code>sequoia auth</code>. This
+prompted me to generate an app password in Bluesky and&mldr; Wait a sec, the docs
+actually recommend <code>sequoia login</code>, which uses OAuth to generate and refresh
+tokens. Ok, I&rsquo;ll delete my app password and continue. Next step is initializing sequoia in my blog:</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-console data-lang=console><span class=line><span class=cl><span class=gp>$</span> sequoia init
+</span></span></code></pre></div><p>This took me through a <strong>bunch</strong> of options to specify things like the directory
+that my post content (the Markdown files) live in, the name of the blog, and
+some other details. Hopefully I got them right! Next step is to try dry-running
+a publish:</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-console data-lang=console><span class=line><span class=cl><span class=gp>$</span> sequoia publish --dry-run
+</span></span><span class=line><span class=cl><span class=go>│
+</span></span></span><span class=line><span class=cl><span class=go>●  Site: https://blog.jackgreenberg.co
+</span></span></span><span class=line><span class=cl><span class=go>│
+</span></span></span><span class=line><span class=cl><span class=go>●  Content directory: content/posts/
+</span></span></span><span class=line><span class=cl><span class=go>│
+</span></span></span><span class=line><span class=cl><span class=go>◇  Found 1 posts
+</span></span></span><span class=line><span class=cl><span class=go>│
+</span></span></span><span class=line><span class=cl><span class=go>●  Skipping 1 draft post
+</span></span></span><span class=line><span class=cl><span class=go>│
+</span></span></span><span class=line><span class=cl><span class=go>◆  All posts are up to date. Nothing to publish.
+</span></span></span></code></pre></div><p>Oh! It did something! But it skipped this post because it&rsquo;s a draft. I guess
+I&rsquo;ll just&mldr; make it not a draft?</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-console data-lang=console><span class=line><span class=cl><span class=gp>$</span> sequoia publish --dry-run
+</span></span><span class=line><span class=cl><span class=go>│
+</span></span></span><span class=line><span class=cl><span class=go>●  Site: https://blog.jackgreenberg.co
+</span></span></span><span class=line><span class=cl><span class=go>│
+</span></span></span><span class=line><span class=cl><span class=go>●  Content directory: content/posts/
+</span></span></span><span class=line><span class=cl><span class=go>│
+</span></span></span><span class=line><span class=cl><span class=go>◇  Found 1 posts
+</span></span></span><span class=line><span class=cl><span class=go>│
+</span></span></span><span class=line><span class=cl><span class=go>●
+</span></span></span><span class=line><span class=cl><span class=go>│  1 posts to publish:
+</span></span></span><span class=line><span class=cl><span class=go>│
+</span></span></span><span class=line><span class=cl><span class=go>│
+</span></span></span><span class=line><span class=cl><span class=go>│    + ATproto Blogging (new post)
+</span></span></span><span class=line><span class=cl><span class=go>│
+</span></span></span><span class=line><span class=cl><span class=go>●
+</span></span></span><span class=line><span class=cl><span class=go>│  Dry run complete. No changes made.
+</span></span></span></code></pre></div><p>!!!</p><p><a href=https://atproto.at/uri/at://did:plc:emj5shb7m55aivo7ali4g3lb/site.standard.document/3n4lk3ywk5a2p>There it is
+:D</a> It even modified the
+front-matter in my Markdown with <code>atUri: at://did:plc:emj5shb7m55aivo7ali4g3lb/site.standard.document/3n4lk3ywk5a2p</code>.
+That&rsquo;s so dang cool.</p><p>I guess what&rsquo;s left is to&mldr; publish the blog post itself?</p><div class=footnotes role=doc-endnotes><hr><ol><li id=fn:1><p>Adding a date to hedge against a future where I host my own PDS&mldr;&#160;<a href=#fnref:1 class=footnote-backref role=doc-backlink>&#8617;&#xfe0e;</a></p></li></ol></div></article></main><footer id=footer>Copyright (c) 2022 Jack Greenberg</footer></body><script>let darkModeState=!1;const useDark=window.matchMedia("(prefers-color-scheme: dark)"),toggle_button=document.querySelector("#toggle-dark");function toggleDarkMode(e){document.documentElement.classList.toggle("dark-mode",e),darkModeState=e}toggleDarkMode(localStorage.getItem("dark-mode")=="true"),useDark.addListener(e=>toggleDarkMode(e.matches)),toggle_button.addEventListener("click",()=>{darkModeState=!darkModeState,toggleDarkMode(darkModeState),localStorage.setItem("dark-mode",darkModeState)})</script></html>
