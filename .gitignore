@@ -3,3 +3,5 @@
 *~
 *.ignore
 .hugo_build.lock
+
+.sequoia-state.json

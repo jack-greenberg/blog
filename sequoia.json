@@ -1,0 +1,9 @@
+{
+  "$schema": "https://tangled.org/stevedylan.dev/sequoia/raw/main/sequoia.schema.json",
+  "siteUrl": "https://blog.jackgreenberg.co",
+  "contentDir": "content/posts/",
+  "publicDir": "./static",
+  "outputDir": "./public",
+  "publicationUri": "at://did:plc:emj5shb7m55aivo7ali4g3lb/site.standard.publication/3n4ljwwf5mc2e",
+  "publishContent": true
+}
